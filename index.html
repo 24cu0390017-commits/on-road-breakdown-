@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>On-Road Breakdown Assistance</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #87ceeb, #dff6ff);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 340px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #005f99;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 9px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #005f99;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #003f66;
+        }
+
+        .request {
+            margin-top: 15px;
+            background-color: #008000;
+        }
+
+        .request:hover {
+            background-color: #006400;
+        }
+
+        #location, #status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #status {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🚗 Breakdown Assistance</h1>
+
+    <label>Vehicle Number</label>
+    <input type="text" id="vehicle" placeholder="TN 01 AB 1234">
+
+    <label>Breakdown Type</label>
+    <select id="problem">
+        <option>Fuel Issue</option>
+        <option>Flat Tyre</option>
+        <option>Battery Failure</option>
+        <option>Engine Problem</option>
+        <option>Accident</option>
+    </select>
+
+    <button onclick="getLocation()">📍 Get Location</button>
+    <p id="location">Location: Not fetched</p>
+
+    <button class="request" onclick="sendRequest()">📞 Request Assistance</button>
+    <p id="status"></p>
+</div>
+
+<script>
+    let userLocation = "";
+
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                position => {
+                    userLocation =
+                        "Latitude: " + position.coords.latitude +
+                        ", Longitude: " + position.coords.longitude;
+
+                    document.getElementById("location").innerText =
+                        "Location: " + userLocation;
+                },
+                () => {
+                    alert("Location access denied!");
+                }
+            );
+        } else {
+            alert("Geolocation not supported by browser");
+        }
+    }
+
+    function sendRequest() {
+        let vehicle = document.getElementById("vehicle").value;
+        let problem = document.getElementById("problem").value;
+
+        if (vehicle === "" || userLocation === "") {
+            alert("Please enter vehicle number and get location");
+            return;
+        }
+
+        document.getElementById("status").innerText =
+            "✅ Request Sent Successfully!\nHelp for '" +
+            problem + "' is on the way 🚑";
+    }
+</script>
+
+</body>
+</html>
